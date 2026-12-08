@@ -147,6 +147,38 @@
       outline-offset: 2px;
     }
 
+    /* 手机端竖屏封面：仅保留第一组 Z-TANG / INFO / WORK / MAIL 大字纵向堆叠 */
+    @media (max-width: 767px) {
+      body.theme-cover .hero-matrix-wrapper {
+        justify-content: flex-start;
+        gap: 2px;
+        padding-top: 2px;
+        overflow: visible;
+      }
+
+      body.theme-cover .hero-matrix-row:not(:first-child) {
+        display: none;
+      }
+
+      body.theme-cover .hero-matrix-row:first-child {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 4px;
+        width: 100%;
+      }
+
+      body.theme-cover .hero-matrix-row:first-child .matrix-cell {
+        display: block;
+        width: 100%;
+        font-size: clamp(4.1rem, 22vw, 6.2rem);
+        line-height: 0.72;
+        transform: scale(1, 0.78);
+        transform-origin: left top;
+        padding-right: 0;
+      }
+    }
+
     .back-red-badge {
       display: inline-flex;
       align-items: center;
@@ -218,7 +250,6 @@
       background-position: -1px -1px;
     }
 
-    /* 示意图三图构图：中间竖长图，左下横图底边与中间图框底边对齐，右上横图顶边与中间图框顶边对齐 */
    .sketch-trio-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -387,7 +418,7 @@
             caption: "A space for collecting, organising and preserving knowledge, forming an evolving archive of shared human and AI-generated records.",
             imageUrl: "./assets/002.jpg",
             videoUrl: "",
-            width: "1.00fr", // ← 调中间竖图宽度比例
+            width: "1.00fr",
             aspectClass: "aspect-[3/5]",
             placeholderTag: "003\nCenter Tall Vertical Plate"
           },
@@ -397,7 +428,7 @@
             caption: "A space for sharing and circulating knowledge, transforming individual discoveries into collective understanding through human and AI interaction.",
             imageUrl: "./assets/003.jpg",
             videoUrl: "",
-            width: "1.00fr", // 
+            width: "1.00fr",
             aspectClass: "aspect-[16/10]",
             placeholderTag: "004\nRight Plate (Aligned Top with Center)"
           }
@@ -428,8 +459,7 @@
             placeholderTag: "006\nPlaceholder Image\nRight Plate"
           }
         },
-
-{
+        {
           id: "007",
           layout: "single",
           align: "center",
@@ -441,7 +471,7 @@
           aspectClass: "aspect-[2.35/1]",
           placeholderTag: "007\nPlaceholder Image\n2.35:1 Cinematic Widescreen Plate"
         },
-{
+        {
           id: "008",
           layout: "single",
           align: "center",
@@ -453,7 +483,6 @@
           aspectClass: "aspect-[2.35/1]",
           placeholderTag: "008\nPlaceholder Image\n2.35:1 Cinematic Widescreen Plate"
         },
-
         {
           id: "009",
           layout: "split-even",
@@ -488,7 +517,7 @@
           aspectClass: "aspect-[4/3]",
           placeholderTag: "011\nPlaceholder Image\n4:3 Physical Model Plate"
         },
-           {
+        {
           id: "012",
           layout: "sketch-trio",
           title: "ELSEWHERE: REBORN",
@@ -508,7 +537,7 @@
             caption: "Redesigning objects associated with domestic power into powerless furniture, challenging their traditional roles within the household.",
             imageUrl: "./assets/009.jpg",
             videoUrl: "",
-            width: "1.20fr", // ← 调中间竖图宽度比例
+            width: "1.20fr",
             aspectClass: "aspect-[3/5]",
             placeholderTag: "013\nCenter Tall Vertical Plate"
           },
@@ -518,14 +547,12 @@
             caption: "Placing these transformed objects on the dining table, using food and consumption as a means of digesting domestic power relations.",
             imageUrl: "./assets/011.JPG",
             videoUrl: "",
-            width: "0.80fr", // 
+            width: "0.80fr",
             aspectClass: "aspect-[16/10]",
             placeholderTag: "014\nRight Plate (Aligned Top with Center)"
           }
         },
-
-
-       {
+        {
           id: "015",
           layout: "single",
           title: "ELSEWHERE, REBORN: Home Commune",
@@ -540,7 +567,7 @@
           id: "016",
           layout: "split-even",
           maxWidthClass: "max-w-[900px]",
-align: "center",
+          align: "center",
           title: "'WALL'",
           leftMedia: {
             id: "016",
@@ -549,7 +576,6 @@ align: "center",
             imageUrl: "./assets/013.jpg",
             videoUrl: "",
             flexRatio: 0.80,
-            
             aspectClass: "aspect-[4/3]",
             placeholderTag: "016\nPlaceholder Image\nLeft Plate"
           },
@@ -560,12 +586,11 @@ align: "center",
             imageUrl: "./assets/014.jpg",
             videoUrl: "",
             flexRatio: 0.72,
-            
             aspectClass: "aspect-[4/3]",
             placeholderTag: "017\nPlaceholder Image\nRight Plate"
           }
         },
-       {
+        {
           id: "018",
           layout: "single",
           title: "Harry Potter and XXX",
@@ -576,7 +601,7 @@ align: "center",
           aspectClass: "aspect-[16/10]",
           placeholderTag: "018\nPlaceholder Image\n1:1 Axonometric Diagram"
         },
- {
+        {
           id: "019",
           layout: "split-even",
           maxWidthClass: "max-w-[1200px]",
@@ -588,7 +613,6 @@ align: "center",
             caption: "Using wax and concrete to explore the relationship between private and shared spaces, the design encourages gradual visual and social interaction as part of a therapeutic living environment.",
             imageUrl: "./assets/016.jpg",
             videoUrl: "",
-                       
             aspectClass: "aspect-[4/3]",
             placeholderTag: "019\nPlaceholder Image\nLeft Plate"
           },
@@ -601,11 +625,7 @@ align: "center",
             aspectClass: "aspect-[4/3]",
             placeholderTag: "020\nPlaceholder Image\nRight Plate"
           }
-        },
-
-
-
-
+        }
       ],
       contact: {
         email: "zihanofficial@outlook.com",
@@ -626,7 +646,7 @@ align: "center",
       if (page === "home") {
         document.body.classList.remove("theme-subpage");
         document.body.classList.add("theme-cover");
-        appEl.className = "h-screen max-h-screen overflow-hidden w-full flex flex-col justify-between p-2 sm:p-3";
+        appEl.className = "min-h-screen md:h-screen md:max-h-screen md:overflow-hidden w-full flex flex-col justify-between p-3 md:p-3";
       } else {
         document.body.classList.remove("theme-cover");
         document.body.classList.add("theme-subpage");
@@ -683,8 +703,8 @@ align: "center",
           ${buildMatrixRowsHTML(SITE_CONFIG.rowsCount)}
         </main>
 
-        <footer class="pt-1.5 flex items-end justify-between gap-4 shrink-0">
-          <p class="text-[8.5px] sm:text-[9.5px] leading-[1.15] font-semibold tracking-[-0.01em] text-[#0B090A]/90">
+        <footer class="pt-4 md:pt-1.5 flex items-end justify-between gap-4 shrink-0">
+          <p class="text-[10px] md:text-[9.5px] leading-[1.25] md:leading-[1.15] font-semibold tracking-[-0.01em] text-[#0B090A]/90">
             ${escapeHTML(SITE_CONFIG.footerLine)}
           </p>
         </footer>
@@ -699,6 +719,12 @@ align: "center",
     function fitMatrixTypography() {
       const wrapper = document.getElementById("matrix-wrapper");
       if (!wrapper) return;
+
+      if (window.innerWidth < 768) {
+        wrapper.style.removeProperty("--matrix-font-size");
+        attachIndividualCellHover();
+        return;
+      }
 
       const firstRow = wrapper.querySelector(".hero-matrix-row");
       if (!firstRow) return;
@@ -1220,7 +1246,6 @@ align: "center",
       render();
       setTimeout(preloadWorkImages, 150);
     };
-
   </script>
 </body>
 </html>
